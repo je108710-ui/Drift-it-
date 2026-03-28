@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Drift Master Mobile</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --panel: #121212;
+            --accent: #9d4edd; /* Neon Purple */
+            --text: #ffffff;
+            --sub-text: #888;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Helvetica Neue', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* --- Header / HUD --- */
+        header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .stat-badge {
+            background: var(--panel);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        /* --- Game Visual --- */
+        .preview-area {
+            flex: 1;
+            background: linear-gradient(transparent, var(--bg)), 
+                        url('https://images.unsplash.com/photo-1594739433430-8c99148d4239?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 2.5rem;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        /* --- Menu Panels --- */
+        .menu-container {
+            padding: 20px;
+            background: var(--bg);
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--sub-text);
+            margin-bottom: 10px;
+        }
+
+        .upgrade-row {
+            background: var(--panel);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .upgrade-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bg {
+            height: 6px;
+            background: #222;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* --- Action Button --- */
+        .play-btn {
+            background: var(--accent);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.4);
+            border: none;
+            width: 100%;
+        }
+
+        .play-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Tutorial Pop --- */
+        .tip-box {
+            font-size: 0.8rem;
+            color: var(--sub-text);
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="stat-badge">LVL 13</div>
+        <div class="stat-badge">$ 50,000</div>
+    </header>
+
+    <div class="preview-area">
+        <div>
+            <div class="section-label">Selected Car</div>
+            <div class="game-title">PURPLE <br>BEAST</div>
+        </div>
+    </div>
+
+    <div class="menu-container">
+        <div class="section-label">Garage / Customization</div>
+        
+        <div class="upgrade-row">
+            <div class="upgrade-info">
+                <span>Engine Tuning</span>
+                <span>Stage 2</span>
+            </div>
+            <div class="progress-bg">
+                <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+        </div>
+
+        <div class="upgrade-row">
+            <div class="upgrade-info">
+                <span>Suspension (Camber)</span>
+                <span>Stage 1</span>
+            </div>
+            <div class="progress-bg">
+                <div class="progress-fill" style="width: 30%;"></div>
+            </div>
+        </div>
+
+        <button class="play-btn" onclick="alert('Starting Drift Run...')">Start Drift</button>
+
+        <div class="tip-box">
+            Pro Tip: Feather the throttle to maintain the perfect angle!
+        </div>
+    </div>
+
+</body>
+</html>
